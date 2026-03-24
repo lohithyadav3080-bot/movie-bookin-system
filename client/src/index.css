@@ -1,0 +1,121 @@
+@import url("https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&family=Outfit:wght@100..900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Prata&display=swap");
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #f84565;
+  --color-primary-dull: #d63854;
+}
+
+* {
+  font-family: "Outfit", sans-serif;
+  scrollbar-width: thin;
+  scrollbar-color: #787777 #1e1e1e;
+}
+
+body {
+  color: white;
+  background-color: #09090b;
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+}
+
+input::-webkit-outer-spin-button,
+input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+}
+
+::-webkit-calendar-picker-indicator {
+  filter: invert(1);
+}
+
+.opening-splash {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at center, #18181b 0%, #09090b 62%);
+  animation: openingSplashFadeOut 500ms ease forwards;
+  animation-delay: 1.7s;
+}
+
+.opening-splash__content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  perspective: 1000px;
+}
+
+.opening-splash__logo-wrap {
+  height: 98px;
+  width: 98px;
+  display: grid;
+  place-items: center;
+  border-radius: 9999px;
+  border: 1px solid color-mix(in srgb, var(--color-primary) 55%, transparent);
+  background: color-mix(in srgb, var(--color-primary) 14%, #09090b);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--color-primary) 25%, transparent),
+    0 24px 48px -22px color-mix(in srgb, var(--color-primary) 60%, transparent);
+  transform-style: preserve-3d;
+  animation: logo3DSpinIn 1700ms cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
+}
+
+.opening-splash__logo {
+  width: 60px;
+  height: 60px;
+  filter: drop-shadow(0 6px 14px color-mix(in srgb, var(--color-primary) 55%, transparent));
+}
+
+.opening-splash__title {
+  font-size: clamp(1.8rem, 4.2vw, 3rem);
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: white;
+  text-shadow: 0 1px 0 color-mix(in srgb, var(--color-primary) 70%, transparent),
+    0 10px 30px color-mix(in srgb, var(--color-primary) 40%, transparent);
+  transform: translateZ(0px) scale(0.92);
+  opacity: 0;
+  animation: openingTitleRise 1300ms ease forwards;
+  animation-delay: 250ms;
+}
+
+@keyframes logo3DSpinIn {
+  0% {
+    opacity: 0;
+    transform: rotateX(70deg) rotateY(-50deg) scale(0.6) translateZ(-110px);
+  }
+  50% {
+    opacity: 1;
+    transform: rotateX(-8deg) rotateY(16deg) scale(1.08) translateZ(40px);
+  }
+  100% {
+    opacity: 1;
+    transform: rotateX(0deg) rotateY(0deg) scale(1) translateZ(0px);
+  }
+}
+
+@keyframes openingTitleRise {
+  0% {
+    opacity: 0;
+    transform: translateY(18px) scale(0.9);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes openingSplashFadeOut {
+  0% {
+    opacity: 1;
+    visibility: visible;
+  }
+  100% {
+    opacity: 0;
+    visibility: hidden;
+  }
+}

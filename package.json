@@ -1,0 +1,15 @@
+{
+  "name": "quickshow-microservices",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "micro:start": "node scripts/start-microservices.js",
+    "micro:gateway": "node api-gateway/server.js",
+    "micro:auth": "node auth-service/server.js",
+    "micro:user": "node user-service/server.js",
+    "micro:show": "node show-service/server.js",
+    "micro:booking": "node booking-service/server.js",
+    "micro:notification": "node notification-service/server.js"
+  }
+}
